@@ -1,0 +1,17 @@
+.app {
+  --bg: #101210;
+  --surface: #181b17;
+  --text: #f0f0e9;
+  --muted: #a4aa9d;
+  --accent: #d3ef99;
+  --on-accent: #18210c;
+  --line: #ffffff20;
+}
+.app[data-theme='city'] { --bg: #151c26; --surface: #1b2532; --accent: #a8c7ed; --on-accent: #172433; --muted: #a6b5c8; }
+.app[data-theme='warm'] { --bg: #29211e; --surface: #332923; --accent: #f0c99d; --on-accent: #332619; --muted: #c3afa2; }
+.app[data-theme='rose'] { --bg: #2a1c25; --surface: #34242f; --accent: #efb9cb; --on-accent: #391d2a; --muted: #c6adbb; }
+.app[data-theme='retro'] { --bg: #15241b; --surface: #1e3024; --accent: #b6d59a; --muted: #a2bba3; }
+.app[data-theme='wood'] { --bg: #251d17; --surface: #33271f; --accent: #dfb67c; --muted: #c1ac95; }
+.app[data-theme='blueprint'] { --bg: #14283e; --surface: #1a324b; --accent: #bcdef5; --muted: #a5bed4; }
+.app[data-theme='energy'] { --bg: #241a2e; --surface: #30223d; --accent: #d9ff7c; --muted: #c1aecf; }
+.app[data-theme='pixel'] { --bg: #1d1932; --surface: #292344; --accent: #c9b0ff; --on-accent: #261b40; --muted: #b8add2; }

@@ -1,0 +1,68 @@
+.app[data-stage='terminal'] { padding: 0; background: #030905; }
+.terminal { --green: #a3ff12; position: relative; min-height: 100svh; color: var(--green); padding: calc(24px + env(safe-area-inset-top)) 28px calc(24px + env(safe-area-inset-bottom)); font-family: 'Courier New', monospace; background: radial-gradient(ellipse at 50% 40%, #13270a 0%, #030905 75%); isolation: isolate; overflow: hidden; display: flex; flex-direction: column; }
+.terminal::after { content: ''; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: repeating-linear-gradient(transparent 0 3px, #0005 3px 4px); opacity: .6; animation: scan-shimmer 2.8s ease-in-out infinite; }
+.terminal::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: #91ff18; opacity: .025; animation: screen-flicker 3.8s linear infinite; }
+.crt-noise { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(transparent 32%, #a3ff1220 47%, #c4ff5930 49%, transparent 65%); background-size: 100% 200%; animation: crt-drift 5s linear infinite, crt-flicker 3.7s ease-in-out infinite; }
+.terminal-header, .terminal-footer { display: flex; justify-content: space-between; gap: 12px; font-size: 10px; letter-spacing: .08em; }
+.terminal-header { border-bottom: 1px solid #a3ff1230; padding-bottom: 20px; }
+.terminal-mark { font-weight: bold; }.terminal-status { color: #b7cf9f; }
+.terminal-status i { display: inline-block; height: 5px; width: 5px; background: var(--green); border-radius: 50%; margin-right: 5px; }
+.terminal-body { flex: 1; padding-block: 34px 40px; display: flex; flex-direction: column; justify-content: center; }
+.terminal-code { font-size: 9px; line-height: 1.8; letter-spacing: .1em; color: #8da77a; margin: 0 0 28px; }
+.terminal-emblem { font-size: 68px; line-height: 1; margin: 6px 0 30px; text-shadow: 0 0 35px #a3ff1250; }
+.terminal h1 { font-family: inherit; font-size: clamp(42px, 13vw, 64px); font-weight: 700; letter-spacing: -.075em; margin: 12px 0 20px; }
+.terminal .eyebrow { font-size: 9px; letter-spacing: .08em; }
+.glitch-title { position: relative; text-shadow: 2px 0 #a3ff1240; }
+.glitch-title::after { content: attr(data-text); position: absolute; inset: 0; clip-path: inset(44% 0 44% 0); color: #cfff65; animation: glitch-slice 6s infinite; pointer-events: none; }
+.terminal-description { font-size: 13px; line-height: 1.8; color: #a2b795; margin: 0 0 36px; }
+.terminal form label:not(.sr-only) { display: block; font-size: 9px; letter-spacing: .1em; margin-bottom: 12px; }
+.terminal-input { display: flex; align-items: center; gap: 12px; padding: 16px; border: 1px solid #a3ff1255; background: #020703; }
+.terminal-input:focus-within { border-color: var(--green); box-shadow: 0 0 20px #a3ff1210; }
+.terminal input { width: 100%; min-width: 0; background: transparent; border: 0; outline: 0; color: #d7edc9; font: inherit; font-size: 16px; border-radius: 0; }
+.terminal input::placeholder { color: #6d825f; }
+.terminal button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: var(--green); color: #102000; border: 0; padding: 20px 18px; margin-top: 12px; font-family: inherit; font-size: 11px; font-weight: bold; min-height: 52px; }
+.terminal button:disabled { opacity: .45; cursor: default; }
+.terminal button span { font-size: 20px; }
+.terminal-footnote { color: #839b74; font-size: 10px; line-height: 1.7; margin-top: 22px; }
+.terminal-footer { border-top: 1px solid #a3ff1220; padding-top: 20px; color: #8da77a; font-size: 8px; }
+.terminal-revealed { background: radial-gradient(ellipse at 50% 40%, #23251a, #10150e 80%); color: #f0eddd; }
+.terminal-revealed::before, .terminal-revealed::after, .terminal-revealed .crt-noise { display: none; }
+.identity-reveal { min-height: 65svh; }
+.identity-reveal h1 { font-family: Georgia, serif; font-weight: 400; font-size: clamp(32px, 10vw, 46px); line-height: 1.3; letter-spacing: -.045em; outline: none; min-height: 220px; }
+.reveal-spark { font-size: 44px; color: #d9e8a4; margin-block: 10px 24px; }
+.typing-cursor { font-family: monospace; color: #d9e8a4; font-size: .6em; }
+.identity-after { animation: enter .8s ease both; }
+.identity-after p { color: #c1c6b3; font-family: Georgia, serif; font-style: italic; line-height: 1.7; }
+.identity-after button { background: transparent; color: #d9e8a4; border: 1px solid #d9e8a440; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.loading-story { min-height: 100svh; display: grid; place-items: center; margin: 0; }
+.music-toggle { position: fixed; z-index: 10; top: calc(46px + env(safe-area-inset-top)); right: max(24px, calc((100vw - 480px) / 2 + 24px)); border: 1px solid var(--line); background: var(--bg); color: var(--accent); border-radius: 24px; padding: 12px 16px; min-height: 44px; font-size: 11px; }
+.holiday-atmosphere { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.holiday-lights { position: absolute; top: 0; left: 0; right: 0; height: 10px; border-top: 1px solid #d4b77d60; display: flex; justify-content: space-around; }
+.holiday-lights i { width: 4px; height: 7px; border-radius: 50%; background: #f3d9a1; box-shadow: 0 0 12px 3px #f3d9a160; animation: holiday-glow 4s ease-in-out infinite alternate; }
+.holiday-lights i:nth-child(3n) { background: #b4c9a4; box-shadow: 0 0 12px 3px #b4c9a450; }
+.holiday-lights i:nth-child(3n + 1) { background: #e6ad99; box-shadow: 0 0 12px 3px #e6ad9950; }
+.snowfall { position: absolute; inset: 0; }
+.snowfall span { position: absolute; top: -12px; background: #fff; border-radius: 50%; opacity: .3; animation: snow-fall linear infinite; }
+.holiday-note { margin-top: 28px; color: #d7c7a6; font-family: Georgia, serif; font-size: 16px; font-style: italic; line-height: 1.6; }
+@keyframes crt-drift { from { background-position: 0 180%; } to { background-position: 0 -180%; } }
+@keyframes crt-flicker { 0%, 100% { opacity: .35; } 35% { opacity: .8; } 70% { opacity: .5; } }
+@keyframes screen-flicker { 0%, 100% { opacity: .025; } 23% { opacity: .07; } 25% { opacity: .025; } 54% { opacity: .04; } 56% { opacity: .09; } 59% { opacity: .025; } 83% { opacity: .06; } }
+@keyframes scan-shimmer { 0%, 100% { opacity: .45; } 50% { opacity: .8; } }
+@keyframes glitch-slice { 0%, 91%, 95%, 100% { transform: none; opacity: 0; } 92% { transform: translateX(4px); opacity: .7; } 94% { transform: translateX(-3px); opacity: .5; } }
+@keyframes holiday-glow { from { opacity: .55; } to { opacity: 1; } }
+@keyframes snow-fall { from { transform: translate(0, -20px); } to { transform: translate(25px, 105svh); } }
+@media (prefers-reduced-motion: reduce) { .crt-noise, .terminal::before, .glitch-title::after, .snowfall { display: none; } }
+.terminal.terminal-revealed { background: #000; }
+.terminal-entry-content { min-height: calc(100svh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+.terminal-phase-exit .terminal-entry-content { animation: terminal-slide-out 1s cubic-bezier(.65,0,.25,1) both; }
+.headphones-scene { flex: 1; display: grid; place-items: center; min-height: calc(100svh - 48px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); color: #e9ebdf; }
+.headphones-icon { width: 120px; height: 120px; filter: drop-shadow(0 0 22px #d9e8a425); animation: headphones-appear 3.6s ease both; }
+.terminal-phase-text .identity-reveal { animation: enter 1s ease both; }
+.terminal-phase-text .identity-reveal h1 { min-height: 280px; }
+.terminal-not-found { text-align: center; }
+.terminal-not-found h1 { font-size: clamp(110px, 35vw, 168px); line-height: 1; margin: 0; }
+.terminal-not-found p { font-size: 24px; letter-spacing: .12em; margin-top: 20px; }
+@keyframes terminal-slide-out { to { transform: translateY(-110svh); opacity: 0; } }
+@keyframes headphones-appear { 0% { opacity: 0; transform: translateY(20px) scale(.9); } 30%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px) scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .terminal-phase-exit .terminal-entry-content { opacity: 0; } }
