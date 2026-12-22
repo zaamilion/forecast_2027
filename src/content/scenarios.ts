@@ -10,7 +10,7 @@ export const scenarios: Scenario[] = [
     greeting: 'Артём, физмат, школьные коридоры и наши мемы — это уже общая история. С Новым годом! Пусть впереди будет больше свободы, хороших людей и задач, которые хочется решать.',
     achievements: [
       { title: 'Беглец', description: '50 % пропусков и элегантный побег из МИЭМ ВШЭ', image: makeevAchievement1 },
-      { title: 'Шизмат', description: 'Посетил урок Любви Алексеевны и ~~не~~ сошел с ума', image: makeevAchievement2 },
+      { title: 'Шизмат', description: 'Посетил урок Любови Алексеевны и ~~не~~ сошел с ума', image: makeevAchievement2 },
       { title: 'Милфхантер', description: 'Сам знаешь', image: makeevAchievement3 },
     ], interactive: { type: 'runner', title: 'Убеги от Сансаныча' },
   },

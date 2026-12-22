@@ -16,6 +16,18 @@ const excuses = [
   'Я не опоздал — моя система отсчёта немного отстаёт.',
   'Тетрадь дома проводит независимую проверку решения.',
   'Я готовился отвечать, но сработал принцип неопределённости.',
+  'Сансаныч, домашка была настолько хороша, что её забрали на олимпиаду.',
+  'Я нашёл решение во сне, но будильник не дал его записать.',
+  'Решение есть, но поля этой тетради слишком узки для доказательства.',
+  'Я принёс домашку в двоичной системе. Вот этот ноль — она.',
+  'Я решил всё устно, а потом случайно выдохнул.',
+  'Домашка ушла искать икс. Обещала вернуться к следующему уроку.',
+  'Я проверял, существует ли жизнь без домашки. Эксперимент затянулся.',
+  'Я сделал домашку заранее, но слишком заранее — ещё не на эту тему.',
+  'Я хотел списать у будущего себя, но он тоже не сделал.',
+  'Тетрадь зависла на обновлении. Пишет: «Не выключайте ученика».',
+  'Я не прогулял. Просто посещаемость стремится к пятидесяти процентам.',
+  'После побега из МИЭМ я по привычке убежал и от домашки.',
 ];
 
 export default function ArtemPage({ scenario, onTrackEnter }: { scenario: Scenario; onTrackEnter: () => void }) {
@@ -57,10 +69,11 @@ export default function ArtemPage({ scenario, onTrackEnter }: { scenario: Scenar
       <section className="film-frame capsule-frame" data-frame={2} data-active={active === 2}><div className="frame-content"><p className="eyebrow">03 / Капсула времени</p><h2>Сохранить.<br /><em>Не забывать.</em></h2><p className="lead">Школа, физмат и немного коллективного безумия.</p><PhotoGallery photos={makeevPhotos} /></div>{next(2)}</section>
       <section className="film-frame" data-frame={3} data-active={active === 3}><div className="frame-content"><p className="eyebrow">04 / Интерактив</p><h2>Убеги от<br /><em>Сансаныча.</em></h2><Runner active={active === 3} /></div>{next(3)}</section>
       <section className="film-frame" data-frame={4} data-active={active === 4}><div className="frame-content"><p className="eyebrow">05 / Достижения</p><h2>Аттестат<br />не вместил.</h2><AchievementGallery items={scenario.achievements} active={active === 4} /></div>{next(4)}</section>
-      <section className="film-frame" data-frame={5} data-active={active === 5}><div className="frame-content"><p className="eyebrow">06 / Спец блок</p><h2>Уважительная<br /><em>причина.</em></h2><p className="lead">Если Сансаныч всё-таки догнал.</p><div className="excuse-card" role="status">{excuse < 0 ? 'Одна кнопка. Почти убедительное объяснение.' : excuses[excuse]}</div><button className="story-button" onClick={() => setExcuse((value) => (value + 1 + Math.floor(Math.random() * (excuses.length - 1))) % excuses.length)}>Сгенерировать отмазку ↗</button></div>{next(5)}</section>
+      <section className="film-frame" data-frame={5} data-active={active === 5}><div className="frame-content"><p className="eyebrow">06 / Спец блок</p><h2>Уважительная<br /><em>причина.</em></h2><p className="lead">Если Сансаныч всё-таки догнал, а домашки нет.</p><div className="excuse-card" role="status">{excuse < 0 ? 'Одна кнопка. Почти убедительное объяснение.' : excuses[excuse]}</div><button className="story-button" onClick={() => setExcuse((value) => (value + 1 + Math.floor(Math.random() * (excuses.length - 1))) % excuses.length)}>Сгенерировать отмазку ↗</button></div>{next(5)}</section>
       <section className="film-frame film-ending" data-frame={6} data-active={active === 6}><div className="frame-content"><p className="eyebrow">07 / Финальное видео</p><h2>Школьные годы.<br /><em>И всё впереди.</em></h2><div className="video-space"><span>Личное видео появится здесь</span></div><p className="lead">{scenario.greeting}</p><p className="signature">С Новым годом, Артём ✦</p></div>{next(6)}</section>
     </div>
     <nav className="film-progress" aria-label="Главы истории">{chapters.map((title, i) => <button key={title} aria-label={title} aria-current={active === i ? 'step' : undefined} onClick={() => goTo(i)}><span /></button>)}</nav>
   </div>;
 }
+
 
