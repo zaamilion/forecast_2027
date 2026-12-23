@@ -15,3 +15,13 @@
 .app[data-theme='blueprint'] { --bg: #14283e; --surface: #1a324b; --accent: #bcdef5; --muted: #a5bed4; }
 .app[data-theme='energy'] { --bg: #241a2e; --surface: #30223d; --accent: #d9ff7c; --muted: #c1aecf; }
 .app[data-theme='pixel'] { --bg: #1d1932; --surface: #292344; --accent: #c9b0ff; --on-accent: #261b40; --muted: #b8add2; }
+
+.app[data-stage='personal'] {
+  --bg: #271d19;
+  --surface: #372820;
+  --text: #fff1de;
+  --muted: #d0b8a3;
+  --accent: #efbd82;
+  --on-accent: #302014;
+  --line: #efbd8238;
+}

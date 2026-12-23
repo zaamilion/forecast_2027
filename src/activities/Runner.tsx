@@ -37,9 +37,9 @@ export function Runner({ active }: { active: boolean }) {
   }
 
   return <div className="runner">
-    <div className="runner-world" aria-hidden="true"><div className="runner-board">ФИЗМАТ / {score}</div><span className="runner-chaser">◉</span><span className="runner-person" style={{ bottom: 22 + view.height }}>🏃</span><span className="runner-obstacle" style={{ left: `${view.obstacle}%` }}>{score % 2 ? '2' : '▥'}</span><div className="runner-floor" /></div>
+    <div className="runner-world" aria-hidden="true"><div className="runner-board">ФИЗМАТ / {score}</div><span className="runner-chaser">◉</span><span className="runner-person" style={{ bottom: 22 + view.height }}>🏃</span><span className="runner-obstacle" style={{ right: `${view.obstacle}%` }}>{score % 2 ? '2' : '▥'}</span><div className="runner-floor" /></div>
     <p role="status">{ended ? `Сансаныч догнал! Пройдено препятствий: ${score}.` : playing ? `Пройдено: ${score}. ${active ? 'Прыгай через парты и двойки.' : 'Пауза.'}` : 'Сансаныч уже катится. Готов бежать?'}</p>
-    <button className="story-button" onClick={playing ? jump : start}>{playing ? 'Прыгнуть ↑' : ended ? 'Ещё попытка ↗' : 'Побежали →'}</button>
-    <p className="media-note">Игра необязательна. Листай дальше в любой момент.</p>
+    <button className="story-button" onClick={playing ? jump : start}>{playing ? 'Прыгнуть ↑' : ended ? 'Ещё попытка ↗' : '← Побежали'}</button>
+    <p className="media-note">Игра необязательна.</p>
   </div>;
 }

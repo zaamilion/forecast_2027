@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Scenario } from './types';
 import { HolidayAtmosphere } from '../components/HolidayAtmosphere';
 import { AchievementGallery } from '../components/AchievementGallery';
@@ -35,7 +35,7 @@ export default function PersonalPage({ scenario }: { scenario: Scenario }) {
         <section className="film-frame film-opening" data-frame={0} data-active={active === 0} aria-labelledby="story-title">
           <div className="film-backdrop" aria-hidden="true"><span>20</span><span>27</span></div>
           <div className="frame-content"><p className="eyebrow">✦ Новогодняя история / 2027</p><h1 id="story-title">{scenario.title}<span className="accent">.</span></h1><p className="lead">{scenario.subtitle}</p><p className="holiday-note">Пусть дальше будет больше хорошего.</p></div>
-          <button className="film-next" onClick={() => goTo(1)}>Листай. Это твоя история <span>↓</span></button>
+          <button className="film-next" aria-label="Следующая глава" onClick={() => goTo(1)}><span aria-hidden="true">↓</span></button>
         </section>
           <section className="film-frame film-achievement" data-frame={1} data-active={active === 1} aria-labelledby="achievements-title">
             <div className="frame-number" aria-hidden="true">01</div>
@@ -48,9 +48,6 @@ export default function PersonalPage({ scenario }: { scenario: Scenario }) {
           <button className="film-next" onClick={() => goTo(0)}>Прожить ещё раз <span>↑</span></button>
         </section>
       </div>
-      <nav className="film-progress" aria-label="Сцены истории">
-        {['Твой год', 'Достижения', 'Поздравление'].map((title, index) => <button key={title} aria-label={title} aria-current={index === active ? 'step' : undefined} onClick={() => goTo(index)}><span /></button>)}
-      </nav>
     </div>
   );
 }

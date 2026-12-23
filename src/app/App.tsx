@@ -7,6 +7,7 @@ import { saveOpened } from '../shared/progress';
 
 const PersonalPage = lazy(() => import('../scenarios/PersonalPage'));
 const ArtemPage = lazy(() => import('../scenarios/ArtemPage'));
+const MishaPage = lazy(() => import('../scenarios/MishaPage'));
 
 function Experience({ hash }: { hash: string }) {
   const invitation = resolveInvitation(hash);
@@ -34,7 +35,7 @@ function Experience({ hash }: { hash: string }) {
   return <div className="app" data-stage={personal ? 'personal' : 'terminal'} data-theme={personal ? scenario?.theme : 'default'}>
     {personal && <div className="personal-entry-veil" aria-hidden="true" />}
     {scenario?.id === 'artem' && <audio ref={audio} src={trackUrl} preload="auto" />}
-    {!invitation || !scenario ? <section className="terminal terminal-not-found"><div className="crt-noise" aria-hidden="true" /><div className="terminal-body"><h1 className="glitch-title" data-text="404">404</h1><p>НЕ НАЙДЕНО</p></div></section> : personal ? <Suspense fallback={<div className="story-loading-background" aria-label="Загрузка истории" role="status" />}>{scenario.id === 'artem' ? <ArtemPage scenario={scenario} onTrackEnter={startMusic} /> : <PersonalPage scenario={scenario} />}</Suspense> : <TerminalEntry personalName={invitation.personalName} onComplete={openPersonal} onPrepare={prepareMusic} />}
+    {!invitation || !scenario ? <section className="terminal terminal-not-found"><div className="crt-noise" aria-hidden="true" /><div className="terminal-body"><h1 className="glitch-title" data-text="404">404</h1><p>НЕ НАЙДЕНО</p></div></section> : personal ? <Suspense fallback={<div className="story-loading-background" aria-label="Загрузка истории" role="status" />}>{scenario.id === 'artem' ? <ArtemPage scenario={scenario} onTrackEnter={startMusic} /> : scenario.id === 'misha' ? <MishaPage scenario={scenario} /> : <PersonalPage scenario={scenario} />}</Suspense> : <TerminalEntry personalName={invitation.personalName} onComplete={openPersonal} onPrepare={prepareMusic} />}
   </div>;
 }
 

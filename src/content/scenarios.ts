@@ -2,12 +2,15 @@ import type { Scenario } from '../scenarios/types';
 import makeevAchievement1 from '../shared/makeev/makeev_achievment_1.png';
 import makeevAchievement2 from '../shared/makeev/makeev_achievment_2.png';
 import makeevAchievement3 from '../shared/makeev/makeev_achievment_3.png';
+import mishaMoscow from '../shared/misha/achievment_moscow.webp';
+import mishaAccordion from '../shared/misha/achievment_accordion.webp';
+import mishaTiger from '../shared/misha/achievment_tiger.webp';
 
 export const scenarios: Scenario[] = [
   {
     id: 'artem', name: 'Артём', theme: 'retro', title: 'Физмат пережили. Дальше — больше.',
     subtitle: 'Макеев Артём / одноклассник 80-го уровня', analysis: [],
-    greeting: 'Артём, физмат, школьные коридоры и наши мемы — это уже общая история. С Новым годом! Пусть впереди будет больше свободы, хороших людей и задач, которые хочется решать.',
+    greeting: 'С Новым годом! Пусть впереди будет больше свободы, хороших людей и задач, которые хочется решать.',
     achievements: [
       { title: 'Беглец', description: '50 % пропусков и элегантный побег из МИЭМ ВШЭ', image: makeevAchievement1 },
       { title: 'Шизмат', description: 'Посетил урок Любови Алексеевны и ~~не~~ сошел с ума', image: makeevAchievement2 },
@@ -44,8 +47,12 @@ export const scenarios: Scenario[] = [
   {
     id: 'misha', name: 'Миша', theme: 'retro', title: 'Гнесинский уровень', subtitle: 'До следующего уровня',
     analysis: ['Обнаружена высокая концентрация музыкальных навыков.', 'Основной инструмент содержит меха.', 'Найдено важное событие: поступление в Гнесинку.', 'Дополнительная среда восстановления: деревня и родня.'],
-    greeting: 'Миш, это мой новогодний подарок тебе. Впереди — новый уровень.',
-    achievements: [{ title: 'Гнесинка: доступ открыт', description: 'Успешное поступление.' }, { title: 'Повелитель мехов', description: 'Баян — часть твоей музыкальной истории.' }],
+    greeting: 'Миш, поступление — уже большой пройденный уровень. Пусть дальше будет музыка, которая тебя увлекает, люди, с которыми хорошо, и время возвращаться туда, где можно выдохнуть. Пусть в 2027 будет больше крутых выступлений и хороших возможностей. С Новым годом!',
+    achievements: [
+      { title: 'Москвич', description: 'Больше на заМКАДыш!', image: mishaMoscow },
+      { title: 'Баянисто', description: 'Гнесинисто поступисто!', image: mishaAccordion },
+      { title: 'Тигр', description: 'Миша ты просто тигр, лев и крассавчик', image: mishaTiger },
+    ],
     interactive: { type: 'catch-eggs', title: 'Ну, Миша, погоди!' },
   },
   {

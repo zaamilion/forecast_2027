@@ -1,0 +1,23 @@
+.catch-eggs { margin-top: 24px; }
+.catch-console { padding: 14px 12px 10px; border: 2px solid #d56f76; border-radius: 22px 22px 34px 34px; background: linear-gradient(125deg, #d66b71, #a12c43 55%, #7a2338); box-shadow: inset 3px 3px 0 #f99a99, inset -4px -5px 0 #591a30, 0 14px 30px #13030a70; }
+.catch-brand { display: flex; justify-content: space-between; gap: 8px; padding: 2px 3px 14px; font: bold 10px/1.5 'Courier New', monospace; color: #ffe4c5; letter-spacing: .08em; }
+.catch-brand span { font-size: 8px; opacity: .8; }
+.catch-score { display: flex; justify-content: space-between; gap: 8px; padding: 12px 8px 8px; border: 5px solid #403a35; border-bottom: 0; border-radius: 8px 8px 0 0; background: #b8c299; color: #34452b; font: bold 11px/1.5 'Courier New', monospace; }
+.catch-screen { position: relative; overflow: hidden; border: 5px solid #403a35; border-top: 0; border-radius: 0 0 8px 8px; background: #b8c299; box-shadow: 0 3px 0 #e58b87; }
+.catch-drawing { display: block; width: 100%; aspect-ratio: 4 / 3; }
+.catch-game-over { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: #35452bdd; color: #eef4cb; text-align: center; font-family: 'Courier New', monospace; text-shadow: 2px 2px #25321f; }
+.catch-game-over strong { font-size: clamp(24px, 8vw, 36px); letter-spacing: .12em; animation: game-over-blink 1s steps(2, end) infinite; }
+.catch-game-over span { font-size: 9px; letter-spacing: .08em; }
+@keyframes game-over-blink { 50% { opacity: .35; } }
+.catch-hardware { display: flex; position: relative; justify-content: space-between; padding: 14px 5px 5px; }
+.catch-button-pair { display: flex; gap: 10px; }
+.catch-pad { display: grid; place-items: center; width: clamp(42px, 11vw, 52px); height: clamp(42px, 11vw, 52px); padding: 12px; border: 2px solid #4d2030; border-radius: 50%; color: #f3c6b2; background: radial-gradient(circle at 35% 25%, #704354, #321626); box-shadow: inset 1px 2px 0 #a96a7c, 0 5px 0 #51152a, 0 7px 6px #2b081b80; touch-action: manipulation; }
+.catch-pad:active, .catch-pad[aria-pressed='true'] { transform: translateY(3px); box-shadow: inset 0 2px 5px #1e091b, 0 2px 0 #51152a; background: #422133; }
+.catch-pad svg { width: 100%; height: 100%; }
+.catch-speaker { position: absolute; left: 50%; top: 23px; transform: translateX(-50%); display: flex; gap: 3px; pointer-events: none; }
+.catch-speaker i { display: block; width: 2px; height: 28px; border-radius: 2px; background: #631e32; box-shadow: 1px 0 #df8381; }
+.catch-help { min-height: 42px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.catch-actions { display: flex; gap: 10px; align-items: stretch; }
+.catch-actions .misha-button, .catch-sound { margin: 0; border: 1px solid #bd7975; border-radius: 18px; padding: 12px; background: linear-gradient(#efb2a1, #c97776); color: #421d2c; box-shadow: inset 0 1px #ffdbbd, 0 3px #702738; font: bold 11px/1.5 'Courier New', monospace; }
+.catch-actions .misha-button { flex: 1; }
+.catch-actions button:active { transform: translateY(2px); box-shadow: inset 0 1px 3px #702738; }
