@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function TerminalEntry({ personalName, onComplete, onPrepare, onHeadphonesComplete }: { personalName: string; onComplete: () => void; onPrepare?: () => void; onHeadphonesComplete?: () => void }) {
+export function TerminalEntry({ personalName, onComplete, onPrepare, onHeadphonesStart }: { personalName: string; onComplete: () => void; onPrepare?: () => void; onHeadphonesStart?: () => void }) {
   const [name, setName] = useState('');
   const [phase, setPhase] = useState<'entry' | 'exit' | 'headphones' | 'text'>('entry');
   const [visible, setVisible] = useState(0);
@@ -8,8 +8,8 @@ export function TerminalEntry({ personalName, onComplete, onPrepare, onHeadphone
   const message = `Это не прогноз))) Привет, ${personalName}`;
 
   useEffect(() => {
-    if (phase === 'text') onHeadphonesComplete?.();
-  }, [phase, onHeadphonesComplete]);
+    if (phase === 'headphones') onHeadphonesStart?.();
+  }, [phase, onHeadphonesStart]);
 
   useEffect(() => {
     if (phase !== 'exit' && phase !== 'headphones') return;

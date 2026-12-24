@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import rewardSoundUrl from '../shared/rewardSound_1.mp3';
 import '../styles/guess-shapovalov.css';
 
 
@@ -24,6 +25,11 @@ function createGame(): Card[][] {
 }
 
 export function GuessShapovalov() {
+  const feedbackAudio = useRef<HTMLAudioElement>(null);
+  useEffect(() => {
+    const audio = feedbackAudio.current;
+    return () => audio?.pause();
+  }, []);
   const [round, setRound] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
@@ -36,6 +42,15 @@ export function GuessShapovalov() {
     if (selected !== null || finished) return;
     setSelected(index);
     if (index === correct) setScore((value) => value + 1);
+    const audio = feedbackAudio.current;
+    if (audio) {
+      audio.pause();
+      audio.currentTime = 0;
+      audio.volume = .45;
+      audio.preservesPitch = false;
+      audio.playbackRate = index === correct ? 1.3 : .65;
+      void audio.play().catch(() => {});
+    }
   }
 
   function next() {
@@ -46,6 +61,7 @@ export function GuessShapovalov() {
   function restart() { setGame(createGame()); setRound(0); setScore(0); setSelected(null); setFinished(false); }
 
   return <div className="guess-shapovalov">
+    <audio ref={feedbackAudio} src={rewardSoundUrl} preload="auto" />
     <div className="guess-score"><span>РАУНД {Math.min(round + 1, rounds)} / {rounds}</span><span>СЧЁТ {score}</span></div>
     {finished ? <div className="guess-result"><p className="guess-kicker">КВИЗ ЗАВЕРШЁН</p><h3>{score} / {rounds}</h3><p>{score === rounds ? 'Идеально. Весь нейрослоп найден.' : 'Нейрослоп умеет маскироваться. Попробуй ещё раз.'}</p><button className="guess-action" onClick={restart}>Сыграть ещё раз</button></div> : <>
       <p className="guess-question">Угадай, где<br /><em>нейрослоп?</em></p>
