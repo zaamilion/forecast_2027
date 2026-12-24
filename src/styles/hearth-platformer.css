@@ -1,0 +1,14 @@
+.hearth-game { margin-top: 24px; padding: 10px; border: 1px solid #799d6f70; border-radius: 16px; background: #10251e; box-shadow: 0 16px 40px #0004; }
+.hearth-hud { display: flex; justify-content: space-between; gap: 8px; padding: 8px 2px 14px; color: #e8dfb0; font: bold 8px/1.5 'Courier New', monospace; letter-spacing: .04em; }
+.hearth-screen { position: relative; overflow: hidden; border-radius: 6px; }
+.hearth-screen canvas { display: block; width: 100%; aspect-ratio: 4 / 3; outline-offset: -3px; }
+.hearth-start { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; background: #0a251bdc; color: #f6e8c2; text-align: center; }
+.hearth-start p { font: 12px/1.9 'Courier New', monospace; }
+.hearth-start button, .hearth-actions button { padding: 12px 20px; border: 1px solid #a1b986; border-radius: 8px; background: #254937; color: #ffebbc; min-height: 44px; font-size: 12px; }
+.hearth-controls { display: flex; gap: 10px; margin-top: 14px; }
+.hearth-controls button { display: grid; place-items: center; width: 52px; height: 52px; padding: 13px; border: 1px solid #638563; border-radius: 14px; background: linear-gradient(#365a42, #203e30); color: #f4e3b1; box-shadow: 0 3px #091c12; touch-action: none; user-select: none; }
+.hearth-controls button:nth-child(3) { margin-left: auto; }
+.hearth-controls button:active { background: #476b4a; transform: translateY(2px); }
+.hearth-controls svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.hearth-actions { display: flex; justify-content: center; gap: 10px; margin-top: 14px; }
+.hearth-actions:empty { display: none; }
