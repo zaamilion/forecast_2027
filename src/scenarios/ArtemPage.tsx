@@ -29,9 +29,8 @@ const excuses = [
   'После побега из МИЭМ я по привычке убежал и от домашки.',
 ];
 
-export default function ArtemPage({ scenario, onTrackEnter }: { scenario: Scenario; onTrackEnter: () => void }) {
+export default function ArtemPage({ scenario, onTrackEnter }: { scenario: Scenario; onTrackEnter: (active: boolean) => void }) {
   const root = useRef<HTMLDivElement>(null);
-  const trackStarted = useRef(false);
   const backgroundVideo = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(0);
   const [excuse, setExcuse] = useState(-1);
@@ -44,9 +43,8 @@ export default function ArtemPage({ scenario, onTrackEnter }: { scenario: Scenar
     return () => video.pause();
   }, [active]);
   useEffect(() => {
-    if (active !== 1 || trackStarted.current) return;
-    trackStarted.current = true;
-    onTrackEnter();
+    onTrackEnter(active === 1);
+    return () => onTrackEnter(false);
   }, [active, onTrackEnter]);
   useEffect(() => {
     const observer = new IntersectionObserver((entries) => {

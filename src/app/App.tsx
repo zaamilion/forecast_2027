@@ -27,25 +27,46 @@ function Experience({ hash }: { hash: string }) {
   useEffect(() => {
     const players = new Set<HTMLMediaElement>();
     let fadeFrame = 0;
-    let targetVolume = .3;
-    let stopped = false;
+    let restoreTimer = 0;
+    let blockedBefore: boolean | undefined;
+    let disposed = false;
     function update() {
-      const blocked = [...players].some((player) => !player.paused && !player.ended && !player.muted && player.volume > 0);
-      const target = blocked ? 0 : .3;
-      if (target === targetVolume) return;
-      targetVolume = target;
-      cancelAnimationFrame(fadeFrame);
       const background = ambience.current;
-      if (!background) return;
-      const from = background.volume;
-      const start = performance.now();
-      function fade(now: number) {
-        if (stopped || !background) return;
-        const progress = Math.min(1, (now - start) / (target === 0 ? 300 : 900));
-        background.volume = from + (target - from) * progress;
-        if (progress < 1) fadeFrame = requestAnimationFrame(fade);
+      if (!background || !ambienceStarted.current) return;
+      document.querySelectorAll<HTMLMediaElement>('audio, video').forEach((player) => {
+        if (player !== background) players.add(player);
+      });
+      const blocked = [...players].some((player) => !player.paused && !player.ended && !player.muted);
+      if (blocked === blockedBefore) {
+        if (blocked) { background.muted = true; background.pause(); }
+        if (!blocked && background.paused) void background.play().catch(() => {});
+        return;
       }
-      fadeFrame = requestAnimationFrame(fade);
+      blockedBefore = blocked;
+      cancelAnimationFrame(fadeFrame);
+      window.clearTimeout(restoreTimer);
+      if (blocked) {
+        background.muted = true;
+        background.pause();
+        background.volume = 0;
+        return;
+      }
+      restoreTimer = window.setTimeout(() => {
+        if (disposed) return;
+        background.volume = 0;
+        background.muted = false;
+        void background.play().then(() => {
+          if (disposed || blockedBefore) { background.pause(); return; }
+          const began = performance.now();
+          function fade(now: number) {
+            if (disposed || blockedBefore || !background) return;
+            const progress = Math.min(1, (now - began) / 900);
+            background.volume = .3 * progress;
+            if (progress < 1) fadeFrame = requestAnimationFrame(fade);
+          }
+          fadeFrame = requestAnimationFrame(fade);
+        }).catch(() => {});
+      }, 120);
     }
     function onMedia(event: Event) {
       const player = event instanceof CustomEvent ? event.detail : event.target;
@@ -53,30 +74,39 @@ function Experience({ hash }: { hash: string }) {
       players.add(player);
       update();
     }
-    const events = ['playing', 'pause', 'ended', 'volumechange', 'emptied'];
+    const events = ['play', 'playing', 'pause', 'ended', 'volumechange', 'emptied', 'error'];
     events.forEach((event) => document.addEventListener(event, onMedia, true));
     window.addEventListener('forecast-media', onMedia);
+    const poll = window.setInterval(update, 200);
+    const retry = () => update();
+    document.addEventListener('pointerup', retry);
     return () => {
-      stopped = true;
+      disposed = true;
       cancelAnimationFrame(fadeFrame);
+      window.clearTimeout(restoreTimer);
+      window.clearInterval(poll);
       events.forEach((event) => document.removeEventListener(event, onMedia, true));
       window.removeEventListener('forecast-media', onMedia);
+      document.removeEventListener('pointerup', retry);
+      ambience.current?.pause();
     };
   }, []);
-  const startMusic = useCallback(() => {
+  const startMusic = useCallback((active: boolean) => {
     if (scenario?.id !== 'artem' || !audio.current) return;
+    if (!active) { audio.current.pause(); return; }
+    audio.current.muted = false;
     audio.current.volume = 1;
     void audio.current.play().catch(() => {});
   }, [scenario]);
   function prepareMusic() {
     if (ambience.current) {
       const background = ambience.current;
-      background.volume = 0;
-      void background.play().then(() => { background.pause(); background.currentTime = 0; background.volume = .3; }).catch(() => {});
+      background.muted = true;
+      void background.play().then(() => { background.pause(); background.currentTime = 0; background.volume = .3; background.muted = false; }).catch(() => {});
     }
     if (scenario?.id !== 'artem' || !audio.current) return;
     const player = audio.current;
-    player.volume = 0;
+    player.muted = true;
     void player.play().then(() => { player.pause(); player.currentTime = 0; }).catch(() => {});
   }
   const openPersonal = useCallback(() => {
