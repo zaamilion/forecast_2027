@@ -1,0 +1,26 @@
+.basic-personal { --bg: #173625; --surface: #234b35; --accent: #b7e68b; --text: #f0ffe6; --muted: #b8cfb5; --line: #b7e68b40; }
+.basic-vlad { --bg: #142b4d; --surface: #1d416c; --accent: #a9d8ff; --text: #edf7ff; --muted: #b4cbe0; --line: #a9d8ff40; }
+.basic-tanya { --bg: #6b2d16; --surface: #91451e; --accent: #ffc078; --text: #fff1dd; --muted: #e5c4a4; --line: #ffc07845; }
+.basic-milana { --bg: #6f2535; --surface: #9c3d50; --accent: #ffb1b8; --text: #fff0f1; --muted: #edc0c6; --line: #ffb1b845; }
+.basic-personal .film-viewport { background: var(--bg); }
+.basic-personal .film-opening { background: radial-gradient(ellipse at 90% 25%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 68%); }
+.basic-personal .film-frame h1, .basic-personal .film-frame h2 { font-size: clamp(40px, 11vw, 58px); }
+.basic-personal .film-frame em { color: var(--accent); font-family: Georgia, serif; }
+.basic-photos { background: linear-gradient(160deg, var(--surface), var(--bg) 75%); }
+.basic-photos .photo-grid { margin-top: 24px; }
+.basic-video-placeholder { width: 100%; aspect-ratio: 16 / 9; margin-top: 28px; border: 1px dashed var(--line); border-radius: 10px; background: #0003; }
+.baltika-frame { isolation: isolate; background: #e9aa1c; }
+.baltika-video { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; }
+.baltika-ocean { position: absolute; inset: -10%; z-index: -3; background: linear-gradient(180deg, #78bce9 0, #d2efff 45.9%, #ffcf38 46%, #edaa0a 70%, #d78a03 100%); transition: transform .3s ease-out; }
+.baltika-ocean::before { content: ''; position: absolute; inset: 46% 0 0; background: url('../shared/beer-waves.svg') 0 0 / 640px 220px repeat; animation: beer-current 12s linear infinite; }
+.baltika-ship { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(56%, 280px); transition: transform .25s ease-out; }
+.baltika-ship img { display: block; width: 100%; filter: drop-shadow(0 12px 12px #9c5e0850); animation: ship-float 4s ease-in-out infinite; }
+.baltika-foam { position: absolute; z-index: 1; left: -100%; right: -100%; top: 82%; height: 100svh; pointer-events: none; background: url('../shared/beer-waves.svg') 0 0 / 640px 220px repeat; animation: beer-current 7s linear infinite; }
+.basic-personal .baltika-title { position: absolute; top: calc(78px + env(safe-area-inset-top)); left: 16px; right: 16px; margin: 0; color: #183c64; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(30px, 8.5vw, 43px); font-weight: 700; letter-spacing: -.045em; text-align: center; text-shadow: 0 2px #e6f7ff; }
+.basic-personal:has(.baltika-frame[data-active='true']) > .holiday-atmosphere { visibility: hidden; }
+@keyframes ship-float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes ocean-wave { to { background-position: 0 80px; } }
+@keyframes beer-bubbles { to { background-position: 0 -188px, 19px -195px, 13px -149px; } }
+@keyframes beer-current { to { background-position: 640px 0; } }
+@keyframes beer-foam { 0%, 100% { transform: translate(-8px, 3px); } 50% { transform: translate(8px, -3px); } }
+@media (prefers-reduced-motion: reduce) { .baltika-ship img, .baltika-ocean::before, .baltika-ocean::after, .baltika-foam, .baltika-foam::before, .baltika-foam::after { animation: none; } .baltika-ship, .baltika-ocean { transition: none; } }

@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 
-export function TerminalEntry({ personalName, onComplete, onPrepare }: { personalName: string; onComplete: () => void; onPrepare?: () => void }) {
+export function TerminalEntry({ personalName, onComplete, onPrepare, onHeadphonesComplete }: { personalName: string; onComplete: () => void; onPrepare?: () => void; onHeadphonesComplete?: () => void }) {
   const [name, setName] = useState('');
   const [phase, setPhase] = useState<'entry' | 'exit' | 'headphones' | 'text'>('entry');
   const [visible, setVisible] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
-  const message = `Может ты и ${name.trim()}, но для меня ты ${personalName}.`;
+  const message = `Это не прогноз))) Привет, ${personalName}`;
+
+  useEffect(() => {
+    if (phase === 'text') onHeadphonesComplete?.();
+  }, [phase, onHeadphonesComplete]);
 
   useEffect(() => {
     if (phase !== 'exit' && phase !== 'headphones') return;
@@ -37,7 +41,9 @@ export function TerminalEntry({ personalName, onComplete, onPrepare }: { persona
   return (
     <section className={`terminal terminal-phase-${phase} ${phase !== 'entry' ? 'terminal-revealed' : ''}`} aria-label="Твой новогодний прогноз">
       <div className="crt-noise" aria-hidden="true" />
+      {phase === 'text' && <div className="terminal-blizzard" aria-hidden="true">{Array.from({ length: 100 }, (_, index) => <i key={index} style={{ left: `${(index * 37) % 140 - 20}%`, top: `${(index * 29) % 120 - 10}%`, width: `${2 + index % 5}px`, height: `${2 + index % 5}px`, animationDelay: `${-index * .13}s`, animationDuration: `${.8 + index % 9 * .18}s` }} />)}</div>}
       {(phase === 'entry' || phase === 'exit') && <div className="terminal-body terminal-entry-content" inert={phase === 'exit'}>
+        <p className="terminal-brand">AI FORECAST 2027</p>
         <div className="terminal-emblem" aria-hidden="true">✳</div>
         <h1 className="glitch-title" data-text="Кто ты?">Кто ты?</h1>
         <form onSubmit={(event) => {

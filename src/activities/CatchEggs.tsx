@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import musicUrl from '../shared/misha/vodn.mp3';
+import faceUrl from '../shared/misha/face.png';
 import '../styles/catch-eggs.css';
 
 const positions = ['Слева сверху', 'Справа сверху', 'Слева снизу', 'Справа снизу'];
@@ -137,7 +138,7 @@ export function CatchEggs({ active }: { active: boolean }) {
       <div className="catch-score" role="status">Яйца: {String(view.score).padStart(3, '0')} <span>Промахи: {Math.min(view.misses, 3)} / 3</span></div>
       <div className="catch-screen" aria-label="Игровое поле: Миша ловит яйца">
         <svg className="catch-drawing" viewBox="0 0 320 240" aria-hidden="true">
-          <defs><pattern id="catch-grain" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0z" fill="#34452b" opacity=".1" /></pattern></defs>
+          <defs><pattern id="catch-grain" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0z" fill="#34452b" opacity=".1" /></pattern><clipPath id="catch-face"><ellipse cx="160" cy="83" rx="25" ry="30" /></clipPath></defs>
           <path fill="url(#catch-grain)" d="M0 0h320v240H0z" />
           <g fill="none" stroke="#526044" strokeWidth="2" strokeLinejoin="round">
             <path d="M4 23h39v23H4zM277 23h39v23h-39zM4 119h39v23H4zM277 119h39v23h-39zM10 19V8h25v11M285 19V8h25v11M10 115v-11h25v11M285 115v-11h25v11" />
@@ -150,9 +151,7 @@ export function CatchEggs({ active }: { active: boolean }) {
             <path d="M145 115q15-9 30 0l8 49q-22 8-46 0z" fill="#73855c" />
             <path d="M151 115l9 15 9-15M160 131v30" fill="none" />
             <path d="M150 114v-12h20v12" fill="#c6cfa8" />
-            <path d="M143 79q-4 27 17 30 22-4 18-30z" fill="#c6cfa8" />
-            <path d="M143 84q-8-29 17-28 25-2 20 29l-7-10-8-3-7 7-10-3z" fill="#34452b" />
-            <path d="M148 87h6m12 0h6m-13 3-2 7h5m-8 4q6 4 12-1" fill="none" strokeWidth="1.5" />
+            <image href={faceUrl} x="127" y="51" width="66" height="82" preserveAspectRatio="xMidYMin slice" clipPath="url(#catch-face)" />
             <path d={`M${lane % 2 ? 172 : 148} 124L${lane % 2 ? 189 : 131} ${lane < 2 ? 100 : 153}L${lane % 2 ? 198 : 122} ${lane < 2 ? 91 : 187}`} fill="none" strokeWidth="8" />
           </g>
           <g transform={`translate(${lane % 2 ? 198 : 122} ${lane < 2 ? 91 : 187})`} stroke="#34452b" strokeWidth="2" fill="#91a078">

@@ -66,3 +66,11 @@
 @keyframes terminal-slide-out { to { transform: translateY(-110svh); opacity: 0; } }
 @keyframes headphones-appear { 0% { opacity: 0; transform: translateY(20px) scale(.9); } 30%, 65% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px) scale(1.03); } }
 @media (prefers-reduced-motion: reduce) { .terminal-phase-exit .terminal-entry-content { opacity: 0; } }
+.terminal-brand { position: absolute; top: calc(26px + env(safe-area-inset-top)); left: 28px; right: 28px; margin: 0; padding-bottom: 18px; border-bottom: 1px solid #a3ff1230; color: var(--green); font: bold 13px/1.5 'Courier New', monospace; letter-spacing: .16em; }
+.terminal-blizzard { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; background: radial-gradient(ellipse at 70% 40%, #b4cde014, transparent 70%); }
+.terminal-blizzard i { position: absolute; display: block; border-radius: 50%; background: #e8f4ff; opacity: .6; animation: blizzard-sweep linear infinite; }
+.terminal-blizzard i:nth-child(3n) { filter: blur(1px); opacity: .35; }
+.terminal-blizzard i:nth-child(5n) { box-shadow: -10px -5px 5px #dcefff44; }
+.terminal-phase-text .identity-reveal { position: relative; z-index: 1; text-shadow: 0 2px 14px #000; }
+@keyframes blizzard-sweep { from { transform: translate(-45vw, -35svh) skew(-20deg); } to { transform: translate(60vw, 55svh) skew(-20deg); } }
+@media (prefers-reduced-motion: reduce) { .terminal-blizzard { display: none; } }

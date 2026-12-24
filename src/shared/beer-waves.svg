@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220">
+  <defs><linearGradient id="beer" x2="0" y2="1"><stop stop-color="#ffcd25"/><stop offset=".55" stop-color="#f5a400"/><stop offset="1" stop-color="#d87c00"/></linearGradient></defs>
+  <path fill="url(#beer)" d="M0 26Q40 7 80 26T160 26T240 26T320 26T400 26T480 26T560 26T640 26V220H0Z"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M0 26Q40 7 80 26T160 26T240 26T320 26T400 26T480 26T560 26T640 26" stroke="#fff2ce" stroke-width="9"/>
+    <path d="M-30 87Q30 49 90 81T210 80T330 81T450 80T570 81T690 80" stroke="#ffc933" stroke-width="25"/>
+    <path d="M-30 76Q30 38 90 70T210 69T330 70T450 69T570 70T690 69" stroke="#fff0c8" stroke-width="6"/>
+    <path d="M-40 145Q20 118 80 145T200 145T320 145T440 145T560 145T680 145" stroke="#ffcf3b" stroke-width="30"/>
+    <path d="M-40 131Q20 104 80 131T200 131T320 131T440 131T560 131T680 131" stroke="#fff3d4" stroke-width="8"/>
+    <path d="M0 190Q50 160 100 185T200 187T300 185T400 187T500 185T600 187T700 185" stroke="#ffc52b" stroke-width="20"/>
+    <path d="M0 180Q50 150 100 175T200 177T300 175T400 177T500 175T600 177T700 175" stroke="#ffe8a4" stroke-width="5"/>
+    <path d="M27 21l13-3m4 0 12 1m104 9 15 1m126-9 13-2m128 9 15 2m99-7 12-3" stroke="#fff9e6" stroke-width="12"/>
+  </g>
+</svg>

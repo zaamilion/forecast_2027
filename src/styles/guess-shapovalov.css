@@ -1,0 +1,25 @@
+.guess-shapovalov { margin-top: 24px; }
+.guess-score { display: flex; justify-content: space-between; padding: 12px; border: 1px solid var(--line); color: var(--muted); font: 10px monospace; letter-spacing: .1em; }
+.guess-question { margin: 20px 0; font-size: 24px; line-height: 1.1; }
+.guess-question em { color: var(--accent); font-family: Georgia, serif; }
+.guess-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.guess-card { position: relative; aspect-ratio: 1; overflow: hidden; border: 2px solid var(--line); background: #e7b77d; padding: 0; transition: transform .2s, border-color .2s; }
+.guess-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.guess-card:active { transform: scale(.96); }
+.guess-card.is-correct { border-color: #b7ee9b; box-shadow: 0 0 0 3px #b7ee9b55; }
+.guess-card.is-wrong { border-color: #f27b83; opacity: .7; }
+.guess-placeholder { position: absolute; inset: 12%; display: grid; place-items: center; align-content: center; gap: 8px; border: 1px solid #6f432d80; background: linear-gradient(145deg, #d8926c, #8a4d54); color: #ffe4c5; font: bold 15px monospace; }
+.guess-placeholder i { display: block; width: 42px; height: 42px; border: 3px solid #ffe4c5; border-radius: 50%; position: relative; }
+.guess-placeholder i::after { content: ''; position: absolute; left: 50%; top: 42px; width: 54px; height: 27px; transform: translateX(-50%); border: 3px solid #ffe4c5; border-bottom: 0; border-radius: 40px 40px 0 0; }
+.guess-card b { position: absolute; bottom: 8px; left: 8px; right: 8px; padding: 6px; background: #294d2dcc; color: #e8ffd6; font: 9px monospace; }
+.guess-feedback, .guess-result { margin-top: 18px; padding: 18px; border: 1px solid var(--line); background: #0002; }
+.guess-feedback { display: grid; gap: 7px; }
+.guess-feedback strong { font-size: 18px; }
+.guess-feedback span, .guess-result p { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.guess-action { margin-top: 10px; min-height: 44px; border: 0; padding: 12px 16px; background: var(--accent); color: var(--on-accent); font-size: 12px; }
+.guess-result { text-align: center; }
+.guess-result h3 { margin: 10px 0; color: var(--accent); font-size: 46px; }
+.guess-kicker { color: var(--accent); font: 10px monospace; letter-spacing: .15em; }
+.guess-demo-note { font-size: 11px; line-height: 1.5; color: var(--muted); }
+.guess-placeholder small { position: absolute; bottom: 8px; font-size: 9px; }
+.guess-card:disabled { cursor: default; }
