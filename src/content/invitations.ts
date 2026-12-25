@@ -2,7 +2,7 @@ export interface Invitation { token: string; scenarioId: string; personalName: s
 
 // Simple invitation numbers select content; they are not access control.
 export const invitations: Invitation[] = [
-  { token: '10062757', scenarioId: 'artem', personalName: 'Артём' },
+  { token: '10062757', scenarioId: 'artem', personalName: 'Тёма' },
   { token: '10096571', scenarioId: 'sanya', personalName: 'Саня' },
   { token: '10138031', scenarioId: 'nastya', personalName: 'Настя' },
   { token: '10149761', scenarioId: 'tamo', personalName: 'любимая' },
