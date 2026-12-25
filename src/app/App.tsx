@@ -125,11 +125,11 @@ function Experience({ hash }: { hash: string }) {
 }
 
 export function App() {
-  const [hash, setHash] = useState(window.location.hash);
+  const [hash, setHash] = useState(window.location.pathname.split('/').filter(Boolean).at(-1) ?? '');
   useEffect(() => {
-    const update = () => setHash(window.location.hash);
-    window.addEventListener('hashchange', update);
-    return () => window.removeEventListener('hashchange', update);
+    const update = () => setHash(window.location.pathname.split('/').filter(Boolean).at(-1) ?? '');
+    window.addEventListener('popstate', update);
+    return () => window.removeEventListener('popstate', update);
   }, []);
   return <Experience key={hash} hash={hash} />;
 }

@@ -55,9 +55,12 @@ export function generateLevel() {
     let x = zone.start;
     let segments = 0;
     while (x < zone.end) {
-      const endSection = zone.theme === 'finish' || zone.theme === 'home' && x < 450;
-      let w = Math.min(endSection ? 1000 : random(600, 750), zone.end - x);
-      if (zone.end - x - w < 450) w = zone.end - x;
+      const startDoor = zone.theme === 'home' && x < 200;
+      const finishDoor = zone.theme === 'finish' && x >= finalHouseX;
+      const endSection = startDoor || finishDoor;
+      const boundary = startDoor ? 200 : zone.theme === 'finish' && !finishDoor ? finalHouseX : zone.end;
+      let w = Math.min(endSection ? boundary - x : random(450, 650), boundary - x);
+      if (boundary - x - w < 300) w = boundary - x;
       const y = zone.theme === 'bridge' ? 294 : 310;
       if (segments % 2 === 0) checkpoints.push({ x: x + 24, y: y - 36 });
       if (endSection) platforms.push({ x, y, w, h: 360 - y });

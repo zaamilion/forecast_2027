@@ -5,6 +5,7 @@ import type { Scenario } from './types';
 import '../styles/artem.css';
 import coverUrl from '../shared/makeev/MYLOVE.webp';
 import backgroundUrl from '../shared/makeev/makeev_background.webm';
+import finalVideoUrl from '../shared/makeev/video.webm';
 import { makeevPhotos } from '../content/makeevMedia';
 import { PhotoGallery } from '../components/PhotoGallery';
 import { AchievementGallery } from '../components/AchievementGallery';
@@ -32,6 +33,7 @@ const excuses = [
 export default function ArtemPage({ scenario, onTrackEnter }: { scenario: Scenario; onTrackEnter: (active: boolean) => void }) {
   const root = useRef<HTMLDivElement>(null);
   const backgroundVideo = useRef<HTMLVideoElement>(null);
+  const finalVideo = useRef<HTMLVideoElement>(null);
   const [active, setActive] = useState(0);
   const [excuse, setExcuse] = useState(-1);
   useEffect(() => {
@@ -40,6 +42,13 @@ export default function ArtemPage({ scenario, onTrackEnter }: { scenario: Scenar
     if (active === 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       void video.play().catch(() => {});
     } else video.pause();
+    return () => video.pause();
+  }, [active]);
+  useEffect(() => {
+    const video = finalVideo.current;
+    if (!video) return;
+    if (active === 6) void video.play().catch(() => {});
+    else video.pause();
     return () => video.pause();
   }, [active]);
   useEffect(() => {
@@ -67,7 +76,7 @@ export default function ArtemPage({ scenario, onTrackEnter }: { scenario: Scenar
       <section className="film-frame" data-frame={3} data-active={active === 3}><div className="frame-content"><p className="eyebrow">04 / Интерактив</p><h2>Убеги от<br /><em>Сансаныча.</em></h2><Runner active={active === 3} /></div>{next(3)}</section>
       <section className="film-frame film-achievement" data-frame={4} data-active={active === 4}><div className="frame-content"><p className="eyebrow">05 / Достижения</p><h2>Аттестат<br />не вместил.</h2><AchievementGallery items={scenario.achievements} active={active === 4} /></div>{next(4)}</section>
       <section className="film-frame" data-frame={5} data-active={active === 5}><div className="frame-content"><p className="eyebrow">06 / Спец блок</p><h2>Уважительная<br /><em>причина.</em></h2><p className="lead">Если Сансаныч всё-таки догнал, а домашки нет.</p><div className="excuse-card" role="status">{excuse < 0 ? 'Одна кнопка. Почти убедительное объяснение.' : excuses[excuse]}</div><button className="story-button" onClick={() => setExcuse((value) => (value + 1 + Math.floor(Math.random() * (excuses.length - 1))) % excuses.length)}>Сгенерировать отмазку ↗</button></div>{next(5)}</section>
-      <section className="film-frame film-ending" data-frame={6} data-active={active === 6}><div className="frame-content"><p className="eyebrow">07 / Финальное видео</p><h2>Школьные годы.<br /><em>И всё впереди.</em></h2><div className="video-space"><span>Личное видео появится здесь</span></div><p className="lead">{scenario.greeting}</p><p className="signature">С Новым годом, Артём ✦</p></div>{next(6)}</section>
+      <section className="film-frame film-ending" data-frame={6} data-active={active === 6}><div className="frame-content"><p className="eyebrow">07 / Финальное видео</p><h2>Школьные годы.<br /><em>И всё впереди.</em></h2><video className="video-space" ref={finalVideo} src={finalVideoUrl} playsInline controls preload="metadata" aria-label="Личное поздравление для Артёма" /><p className="lead">{scenario.greeting}</p><p className="signature">С Новым годом, Артём ✦</p></div>{next(6)}</section>
     </div>
   </div>;
 }

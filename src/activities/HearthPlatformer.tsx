@@ -107,6 +107,13 @@ export function HearthPlatformer({ active }: { active: boolean }) {
           rect(x + 5, 96, 7, 215, '#5c727c');
           ctx.strokeStyle = '#718995'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x + 8, 100); ctx.lineTo(x + 115, 286); ctx.moveTo(x + 8, 286); ctx.lineTo(x + 115, 100); ctx.stroke();
           rect(x, 94, 135, 7, '#89999d'); rect(x, 274, 135, 4, '#aab4ae');
+        } else if (theme === 'home' || theme === 'finish') {
+          if (x > 320 && x < finalHouseX - 40) {
+            rect(x, 277, width, 5, '#d6d1bc');
+            for (let post = 0; post < width; post += 14) rect(x + post, 266, 5, 44, '#b8c2ad');
+            if (variant === 1) { rect(x + 10, 203, 4, 107, '#364b42'); circle(x + 12, 198, 8, '#f3d37e'); }
+            if (variant === 2) { circle(x + width / 2, 295, 15, '#35644a'); rect(x + width / 2 - 15, 281, 30, 4, '#dae6d6'); }
+          }
         } else if (theme === 'tiles') {
           rect(x + 10, 246, 30, 4, '#9e8058'); rect(x + 13, 250, 4, 60, '#35453d'); rect(x + 34, 250, 4, 60, '#35453d');
           if (variant === 1) { rect(x + 58, 210, 4, 100, '#3e5149'); circle(x + 60, 205, 8, '#f3d37e'); }
