@@ -51,3 +51,5 @@ h1 { font-size: clamp(42px, 11vw, 58px); }
   .film-viewport { scroll-behavior: auto; scroll-snap-type: y proximity; }
   .frame-content { opacity: 1; transform: none; }
 }
+
+.film-frame .personal-track .eyebrow, .track-frame .frame-content > .eyebrow { font-size: 15px; line-height: 1.6; letter-spacing: .04em; font-weight: 600; color: var(--text); }

@@ -1,3 +1,6 @@
+import vovaAchievement1 from '../shared/vova/achievment_1.png';
+import vovaAchievement2 from '../shared/vova/achievment_2.png';
+import vovaAchievement3 from '../shared/vova/achievment_3.png';
 import type { Scenario } from '../scenarios/types';
 import makeevAchievement1 from '../shared/makeev/makeev_achievment_1.png';
 import makeevAchievement2 from '../shared/makeev/makeev_achievment_2.png';
@@ -56,10 +59,14 @@ export const scenarios: Scenario[] = [
     interactive: { type: 'catch-eggs', title: 'Ну, Миша, погоди!' },
   },
   {
-    id: 'vova', name: 'Вова', theme: 'wood', title: 'Хранитель очага', subtitle: 'Есть что играть. Есть к кому возвращаться.',
-    analysis: ['В прогнозе обнаружено изменение личной жизни.', 'Музыкальный профиль: струнный.', 'Количество струн подозрительно небольшое.', 'Найден новый статус: Хранитель очага.'],
+    id: 'vova', name: 'Вова', theme: 'wood', title: 'VladimirLSDK', subtitle: 'Есть что играть. Есть к кому возвращаться.',
+    analysis: ['В прогнозе обнаружено изменение личной жизни.', 'Музыкальный профиль: струнный.', 'Количество струн подозрительно небольшое.', 'Найден новый статус: VladimirLSDK.'],
     greeting: 'Вов, такой прогноз сама нейросеть уже не написала бы. Это мой новогодний подарок тебе.',
-    achievements: [{ title: 'Хранитель очага', description: 'Новое хорошее в твоей жизни.' }, { title: 'Балтиец', description: 'Общие истории и люди, к которым хочется возвращаться.' }],
+    achievements: [
+      { title: 'Гнесинский волк 2', description: 'Не отчислился!', image: vovaAchievement1 },
+      { title: '~~Не~~инцел', description: 'надеюсь ты ещё в клубе', image: vovaAchievement2 },
+      { title: 'Тайно дернул', description: 'и больше нет шторок', image: vovaAchievement3 },
+    ],
     interactive: { type: 'tierlist', title: 'Всё на своих местах' },
   },
   {

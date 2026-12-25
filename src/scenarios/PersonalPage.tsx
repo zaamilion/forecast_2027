@@ -1,3 +1,5 @@
+import { PersonalTrack } from '../components/PersonalTrack';
+import { personalTracks } from '../content/personalTracks';
 import { useEffect, useRef, useState } from 'react';
 import type { Scenario } from './types';
 import { HolidayAtmosphere } from '../components/HolidayAtmosphere';
@@ -6,7 +8,9 @@ import { AchievementGallery } from '../components/AchievementGallery';
 export default function PersonalPage({ scenario }: { scenario: Scenario }) {
   const viewport = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
-  const total = 3;
+  const hasTrack = Boolean(personalTracks[scenario.id]);
+  const achievementIndex = hasTrack ? 2 : 1;
+  const total = hasTrack ? 4 : 3;
 
   useEffect(() => {
     const root = viewport.current;
@@ -37,10 +41,11 @@ export default function PersonalPage({ scenario }: { scenario: Scenario }) {
           <div className="frame-content"><p className="eyebrow">✦ Новогодняя история / 2027</p><h1 id="story-title">{scenario.title}<span className="accent">.</span></h1><p className="lead">{scenario.subtitle}</p><p className="holiday-note">Пусть дальше будет больше хорошего.</p></div>
           <button className="film-next" aria-label="Следующая глава" onClick={() => goTo(1)}><span aria-hidden="true">↓</span></button>
         </section>
-          <section className="film-frame film-achievement" data-frame={1} data-active={active === 1} aria-labelledby="achievements-title">
+        {hasTrack && <section className="film-frame" data-frame={1} data-active={active === 1}><PersonalTrack person={scenario.id} active={active === 1} /><button className="film-next" aria-label="Следующая глава" onClick={() => goTo(achievementIndex)}><span>↓</span></button></section>}
+          <section className="film-frame film-achievement" data-frame={achievementIndex} data-active={active === achievementIndex} aria-labelledby="achievements-title">
             <div className="frame-number" aria-hidden="true">01</div>
-            <div className="frame-content"><p className="eyebrow">То, что хочется сохранить</p><div className="film-rule" /><h2 id="achievements-title">Твои достижения.</h2><AchievementGallery items={scenario.achievements} active={active === 1} /></div>
-            <button className="film-next" onClick={() => goTo(2)}>Продолжение <span>↓</span></button>
+            <div className="frame-content"><p className="eyebrow">То, что хочется сохранить</p><div className="film-rule" /><h2 id="achievements-title">Твои достижения.</h2><AchievementGallery items={scenario.achievements} active={active === achievementIndex} /></div>
+            <button className="film-next" onClick={() => goTo(total - 1)}>Продолжение <span>↓</span></button>
           </section>
         <section className="film-frame film-ending" data-frame={total - 1} data-active={active === total - 1} aria-labelledby="greeting-title">
           <div className="ending-star" aria-hidden="true">✳</div>
